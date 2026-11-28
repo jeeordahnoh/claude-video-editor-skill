@@ -1,0 +1,68 @@
+# podcast-edit: config.example.yaml
+# Created by Giordano Bertin-Maurice (https://github.com/jeeordahnoh), co-authored with Claude.
+# Copy to config.yaml and edit. Blank values are filled in by the skill at intake.
+
+output_root: ""               # set at intake; the skill never picks one for you
+assets:
+  intro: ""                   # optional video
+  outro: ""                   # optional video
+  overlay: ""                 # optional video or image placed on clips
+
+transcription:
+  model: large-v3             # tiny|base|small|medium|large-v3; bigger = more accurate, slower
+  language: en
+  beam_size: 1                # 1 fastest; 5 more accurate
+  prompt: ""                  # optional: names and terms to help Whisper spell them
+filler:
+  words: [um, umm, uh, uhh, uhm, er, erm, ah, hmm, mm]
+  phrases: []                 # e.g. ["you know", "i mean"]; off by default, can sound cut up
+  contextual: []              # e.g. [like, so]; off by default
+  remove_repeats: false       # "the the" -> keep one
+  remove_false_starts: false
+pauses:
+  threshold: 1.0              # only silences longer than this (seconds) are shortened
+  breath: 0.40                # silence left at each cut
+  min_cut: 0.12               # ignore cuts shorter than this
+  audio_fade: 0.010           # fade at every cut so there are no pops
+video:
+  width: 1920
+  height: 1080
+  fps: 30
+  crf: 20
+audio:
+  sample_rate: 48000
+  target_lufs: -16
+  true_peak: -1.5
+  noise_reduction: true
+  noise_reduction_db: 10      # 6 very light .. 15 strong
+captions:                     # burned into the long episode; off by default
+  enabled: false
+  font: ""                    # any installed font; ask the user
+  size: 62                    # at 1920x1080
+  color: "FFFFFF"
+  outline_color: "000000"
+  outline: 3
+  highlight_color: ""         # box behind the spoken word; blank = plain
+  max_words: 4
+  margin_bottom: 100
+overlay:
+  chroma_key_color: ""        # REQUIRED if an overlay is used: hex of the flat background to make transparent, e.g. 4A4A4A or 00FF00
+  tolerance: 6                # how far from that colour still counts as background
+  blend: 0.04                 # edge softness
+clips:
+  count: 10
+  min_seconds: 30
+  max_seconds: 60
+  cover_seconds: 0.5          # thumbnail shown on the first frames so the default cover is it (0 = off)
+  captions: false
+  caption_font: ""
+  caption_size: 72
+  caption_margin_bottom: 520
+safe_zones:                   # pixels at 1080x1920 that app buttons cover; check each app's current guide
+  tiktok: {top: 130, bottom: 480, left: 60, right: 120}
+  reels:  {top: 250, bottom: 340, left: 60, right: 120}
+  shorts: {top: 140, bottom: 380, left: 60, right: 140}
+thumbnails:
+  accent: ""
+  logo: ""                    # path to an image; optional
+  clip_landscape: false       # also make 1280x720 clip versions

@@ -1,0 +1,18 @@
+# podcast-edit: style.example.yaml
+# Created by Giordano Bertin-Maurice (https://github.com/jeeordahnoh), co-authored with Claude.
+# Copy to style.yaml and fill in. This controls how captions sound and how thumbnails look.
+
+niche: ""                     # e.g. fintech podcast, cooking, fitness
+audience: ""                  # who watches, and where
+tone: ""                      # e.g. plain, curious, no hype
+avoid: []                     # words, claims or topics to avoid
+call_to_action: ""            # fixed line for the end of captions
+disclaimer: ""                # required on which platforms; leave blank if none
+caption_examples:             # 3 to 5 real captions you liked, per platform
+  youtube: []
+  tiktok: []
+  instagram: []
+  linkedin: []
+  x: []
+thumbnail_examples: ""        # folder of example thumbnails
+clip_examples: ""             # folder of example clips
